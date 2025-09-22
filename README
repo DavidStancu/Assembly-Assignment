@@ -1,0 +1,71 @@
+312CA Stancu David-Ioan
+Tema 3 - SURICATE IN RETEA
+
+Task 1 - Parantezinator
+
+Pentru a rezolva acest task, trebuie sa ne folosim de stiva pentru a incarca 
+valorile din cadrul sirului de paranteze, astfel incat sa vedem daca toate 
+parantezele au o pereche care se inchide corect. Primul pas a fost sa aloc 
+memorie pentru stiva. Pentru asta aloc memorie in ESP. dupa acees pun adresa 
+sirului in ESI si pun adresa stivei in EDI. Dupa aceea incep loopul care 
+verifica fiecare element din sirul de caractere. Astfel, in al introduc 
+caracterul nostru pe care il vom compara cu parantezele '(' ,  '[' , '{' . Daca 
+este unul dintre aceste caractere, le voi incarca in stiva. Daca parantezele 
+gasite sunt de tip ')' , ']' , sau '}' voi merge la functiile specializate 
+pentru fiecare paranteza sa verific daca exista paranteze care pot completa 
+paranteza inchisa la care ne aflam. Daca stiva este goala sau are o paranteza 
+care nu se potriveste, inseamna ca sirul este gresit. Daca in schimb paranteza 
+este similara cu precedenta, trecem la urmatoarea paranteza inchisa si scoatem 
+caracterul verificat din stiva.
+
+
+Task 2 - Divide et Impera
+
+I. Subtaskul 1: QuickSort
+
+Pentru acest task a trebuit sa fac functia recursiv. Primul pas a fost sa pun 
+regietrele folosite pe stiva. Al doilea pas a fost sa introduc in registri 
+pointerul inspre array, indexul pivotului temporar, indexul la array si 
+sfarsitul arrayului. Dupa aceea, vom genera pivotul. Dupa ce pivotul este plasat 
+in pozitia corecta, arrayul este impartit in doua sub-arrayuri: unul cu elemente 
+mai mici decat pivotul si unul cu elemente mai mari. Se apeleaza apoi recursiv 
+functia 'quick_sort' pentru fiecare sub-array. Aceasta recursivitate se face 
+pana cand fiecare sub-array este sortat in mod individual. Inainte de fiecare 
+apel recursiv, voi salva valorile din cadrul stivei, pentru ca, dupa apelul 
+recursiv, sa scot valorile din stiva. La finalul programului, sirul va fi 
+ordonat conform functiei ;quick_sort'.
+
+II. SUbtaskul 2: BinarySearch
+
+Pentru acest task am avut de implementat recursiv functia de cautare binara. Am 
+inceput prin a incarca registrele in stiva. Dupa aceea, am memorat in EDI 
+startul, iar in ESI sfarsitul. EAX a luat valoarea default de -1, caz in care 
+numarul cautat n a fost gasit. Voi intra mai apoi in functia search_loop, care 
+cauta numarul cerut pana cand inceputul este mai mare decat sfarsitul. In 
+registrul EBX voi pune mijlocul sirului. Dupa aceea, ma uit sa vad daca mijlocul 
+este mai mare, mai mic sau egal cu valoarea de la index. Daca este mai mare, voi 
+face operatiile tipice pentru cautarea binara in functia 'go_right'. Daca este 
+mai mare, voi face operatiile tipice pentru cautarea binara in functia 
+'go_left'. Intr-un final, daca valoarea este egala cu cea cautata, voi 
+introduce valoarea in EAX si voi restaura registrele din stiva.
+
+Task 3 - DFS
+
+Task 4 - bonus
+
+Pentru rezolvarea bonusului a trebuit sa implementez niste functii simple in 64 
+biti (foarte frumos, doresc sa repet experienta cat mai des pe viitor). 
+Prima functie pe care a trebuit sa o implementez a fost una de mapping. Astfel, 
+in cadrul programului am creat un for, folosindu-ma de registrul R8 drept 
+counter, iar in R9 am memorat destinatia. In functia de loop, initial compar R8 
+cu n, asigurandu ma ca inca sunt in cadrul arrayului. Daca R8 este egal cu n, 
+opresc functia. In rdi voi obtine valoarea curenta din array si voi apela 
+functia de map colosind 'call rcx'. rezultatul obtinut astfel in RAX il voi 
+stoca in destinatie. dupa aceea incrementez R8 si reiau loopul.
+A doua functie pe care a trebuit sa implementez este o functie de reduce. In 
+registrul R9 am tinut contorul pentru for, iar in R11 am memorat, din nou, 
+destinatia. Am inceput loopul pentru acest program similar cu precedentul, 
+verificand daca R9 este egal cu n. Dupa aceea, am memorat in RDI acumulatorul 
+curent, iar in RSI valoarea curenta din array. Am apelat functia de reduce 
+folosind 'call r8'. Duca aceea, am mutat noul rexultat obtinut in RAX inapoi 
+in RCX si am concretizat loopul similar cu programul precedent. 
